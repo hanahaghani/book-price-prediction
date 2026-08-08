@@ -301,3 +301,7 @@ plt.grid(True)
 plt.tight_layout()
 plt.savefig('img/train-valid-loss.png')
 plt.show()
+
+#saveing the model
+
+torch.save(model.state_dict(),"model/book-price-model.pth")
