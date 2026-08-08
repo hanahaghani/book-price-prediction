@@ -90,37 +90,64 @@ criteion=nn.MSELoss()
 optimizer=torch.optim.Adam(
     model.parameters(),lr=0.001,weight_decay=0.00001
 )
-epochs=30
+epochs=20
 
 #training loop
 
+train_losses=[]
+valid_losses=[]
+
 for epoch in range(epochs):
-    total_loss=0
-    for x_batch,y_batch in train_dataloader:
+    # -------- Training --------
+    model.train()
+
+    total_train_loss = 0
+
+    for X_batch, y_batch in train_dataloader:
+
         optimizer.zero_grad()
-        prediction=model(x_batch)
-        loss=criteion(prediction,y_batch)
+
+        prediction = model(X_batch)
+
+        loss = criteion(prediction, y_batch)
+
         loss.backward()
+
         optimizer.step()
-        total_loss += loss.item()
-    
-    avg_loss=total_loss/len(train_dataloader)    
-    print(f'Epoch {epoch+1}/{epochs},loss:{avg_loss:.4f}')
 
-# validation model
+        total_train_loss += loss.item()
 
-model.eval()
-total_val_loss=0
+    train_loss = total_train_loss / len(train_dataloader)
 
-with torch.no_grad():
-    for x_batch,y_batch in valid_dataloader:
-        prediction=model(x_batch)
-        loss=criteion(prediction,y_batch)
-        total_val_loss +=loss.item()
-    
-    avg_val_loss=total_val_loss/len(valid_dataloader)
-    print(f'validation loss:{avg_val_loss:.4f}')
-    
+
+    # -------- Validation --------
+    model.eval()
+
+    total_valid_loss = 0
+
+    with torch.no_grad():
+
+        for X_batch, y_batch in valid_dataloader:
+
+            prediction = model(X_batch)
+
+            loss = criteion(prediction, y_batch)
+
+            total_valid_loss += loss.item()
+
+    valid_loss = total_valid_loss / len(valid_dataloader)
+
+
+    # -------- Save Losses --------
+    train_losses.append(train_loss)
+    valid_losses.append(valid_loss)
+
+
+    print(
+        f"Epoch {epoch + 1}: "
+        f"Train Loss = {train_loss:.4f}, "
+        f"Validation Loss = {valid_loss:.4f}"
+    )
     
 #testing the model
 
@@ -255,4 +282,22 @@ ax.axis("off")
 
 plt.tight_layout()
 plt.savefig('img/nural-layer.png')
+plt.show()
+
+#training loss vs validation loss
+
+plt.figure(figsize=(8, 5))
+
+plt.plot(train_losses, label="Training Loss")
+plt.plot(valid_losses, label="Validation Loss")
+
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.title("Training vs Validation Loss")
+
+plt.legend()
+plt.grid(True)
+
+plt.tight_layout()
+plt.savefig('img/train-valid-loss.png')
 plt.show()
