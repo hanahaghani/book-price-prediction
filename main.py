@@ -11,6 +11,8 @@ from scipy.sparse import hstack
 from sklearn.model_selection import train_test_split 
 from torch.utils.data import TensorDataset,DataLoader
 from utils.models import bookpricemodel
+from matplotlib.patches import FancyBboxPatch
+
 #import data
 data=pd.read_csv('book_scrapy/books.csv')
 data=data.drop(columns='url')
@@ -118,3 +120,127 @@ with torch.no_grad():
     
     avg_val_loss=total_val_loss/len(valid_dataloader)
     print(f'validation loss:{avg_val_loss:.4f}')
+    
+    
+#testing the model
+  
+  
+  
+#picture for model
+
+
+
+
+fig, ax = plt.subplots(figsize=(10, 4))
+
+layers = [
+    ("Input", "2461 features"),
+    ("Hidden Layer 1", "128 neurons"),
+    ("ReLU", ""),
+    ("Hidden Layer 2", "64 neurons"),
+    ("ReLU", ""),
+    ("Output", "1 neuron")
+]
+
+x_positions = range(len(layers))
+
+for i, (title, subtitle) in enumerate(layers):
+
+    box = FancyBboxPatch(
+        (i, 0),
+        1.4,
+        1.2,
+        boxstyle="round,pad=0.05"
+    )
+
+    ax.add_patch(box)
+
+    ax.text(
+        i + 0.7,
+        0.75,
+        title,
+        ha="center",
+        va="center",
+        fontsize=10,
+        fontweight="bold"
+    )
+
+    ax.text(
+        i + 0.7,
+        0.4,
+        subtitle,
+        ha="center",
+        va="center",
+        fontsize=8
+    )
+
+    if i < len(layers) - 1:
+        ax.annotate(
+            "",
+            xy=(i + 1, 0.6),
+            xytext=(i + 1.4, 0.6),
+            arrowprops=dict(arrowstyle="->")
+        )
+
+ax.set_xlim(-0.3, len(layers))
+ax.set_ylim(-0.2, 1.5)
+ax.axis("off")
+
+plt.tight_layout()
+plt.savefig('img/hiddenlayer.png')
+plt.show()
+
+def draw_layer(ax, x, n_neurons, label):
+    y = np.linspace(-1, 1, n_neurons)
+
+    ax.scatter(
+        np.full(n_neurons, x),
+        y,
+        s=500,
+        zorder=2
+    )
+
+    ax.text(
+        x,
+        1.25,
+        label,
+        ha="center",
+        fontsize=11
+    )
+
+    return y
+
+
+def connect_layers(ax, x1, y1, x2, y2):
+
+    for start in y1:
+        for end in y2:
+            ax.plot(
+                [x1, x2],
+                [start, end],
+                linewidth=0.5,
+                alpha=0.4,
+                zorder=1
+            )
+
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+# تعداد نورون‌هایی که فقط برای نمایش می‌کشیم
+input_y = draw_layer(ax, 0, 8, "Input\n2461 features")
+hidden1_y = draw_layer(ax, 2, 7, "Hidden Layer 1\n128")
+hidden2_y = draw_layer(ax, 4, 5, "Hidden Layer 2\n64")
+output_y = draw_layer(ax, 6, 1, "Output\n1")
+
+# اتصال‌ها
+connect_layers(ax, 0, input_y, 2, hidden1_y)
+connect_layers(ax, 2, hidden1_y, 4, hidden2_y)
+connect_layers(ax, 4, hidden2_y, 6, output_y)
+
+ax.set_xlim(-1, 7)
+ax.set_ylim(-1.5, 1.6)
+ax.axis("off")
+
+plt.tight_layout()
+plt.savefig('img/nural-layer.png')
+plt.show()
