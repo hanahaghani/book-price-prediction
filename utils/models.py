@@ -1,4 +1,5 @@
 import torch.nn as nn
+import torch
 
 class bookpricemodel(nn.Module):
     def __init__(self,input_size):
@@ -9,7 +10,11 @@ class bookpricemodel(nn.Module):
     
     def forward(self,x):
         x=self.layer1(x)
+        x=torch.relu(x)
+        
         x=self.layer2(x)
+        x=torch.relu(x)
+        
         x=self.output(x)
         
         return x

@@ -86,7 +86,7 @@ torch.manual_seed(42)
 model=bookpricemodel(x_train.shape[1])
 criteion=nn.MSELoss()
 optimizer=torch.optim.Adam(
-    model.parameters(),lr=0.01
+    model.parameters(),lr=0.001,weight_decay=0.00001
 )
 epochs=30
 
@@ -101,7 +101,20 @@ for epoch in range(epochs):
         loss.backward()
         optimizer.step()
         total_loss += loss.item()
-        avg_loss=total_loss/len(train_dataloader)
-        
-    print(f'Epoch {epoch+1}/{epochs},loss:{avg_loss:4f}')
-        
+    
+    avg_loss=total_loss/len(train_dataloader)    
+    print(f'Epoch {epoch+1}/{epochs},loss:{avg_loss:.4f}')
+
+# validation model
+
+model.eval()
+total_val_loss=0
+
+with torch.no_grad():
+    for x_batch,y_batch in valid_dataloader:
+        prediction=model(x_batch)
+        loss=criteion(prediction,y_batch)
+        total_val_loss +=loss.item()
+    
+    avg_val_loss=total_val_loss/len(valid_dataloader)
+    print(f'validation loss:{avg_val_loss:.4f}')
