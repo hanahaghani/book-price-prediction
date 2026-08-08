@@ -1,10 +1,12 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import torch
 
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.feature_extraction.text import TfidfVectorizer
 from scipy.sparse import hstack
+from sklearn.model_selection import train_test_split 
 
 data=pd.read_csv('book_scrapy/books.csv')
 data=data.drop(columns='url')
@@ -26,3 +28,23 @@ print(x.shape)
 
 x_df=pd.DataFrame(x.toarray())
 print(x_df.head())
+
+x_train_full,x_test,y_train_full,y_test=train_test_split(x_df,y,test_size=0.2,random_state=42)
+x_train,x_valid,y_train,y_valid=train_test_split(x_train_full,y_train_full,test_size=0.2,random_state=42)
+
+
+datasets=[
+    x_test,x_train,x_valid,
+    y_test,y_train,y_valid
+]
+
+datasets=[data.to_numpy() for data in datasets]
+
+datasets=[torch.tensor(data,dtype=torch.float32) for data in datasets]
+
+x_test,x_train,x_valid,y_test,y_train,y_valid= datasets
+
+y_train=y_train.unsqueeze(1)
+y_test=y_test.unsqueeze(1)
+y_valid=y_valid.unsqueeze(1)
+print(y_train.shape)
