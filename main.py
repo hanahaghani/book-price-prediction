@@ -123,14 +123,24 @@ with torch.no_grad():
     
     
 #testing the model
+
+model.eval()
+total_test_loss=0
+
+with torch.no_grad():
+    for x_batch,y_batch in test_dataloader:
+        prediction=model(x_batch)
+        loss=criteion(prediction,y_batch)
+        total_test_loss +=loss.item()
+    
+    avg_test_loss=total_test_loss/len(test_dataloader)
+    print(f'test loss:{avg_test_loss:.4f}')
+
   
   
-  
-#picture for model
+#visualize the neural network layer
 
-
-
-
+#in line
 fig, ax = plt.subplots(figsize=(10, 4))
 
 layers = [
@@ -190,6 +200,8 @@ plt.tight_layout()
 plt.savefig('img/hiddenlayer.png')
 plt.show()
 
+
+#nural network hiden layer
 def draw_layer(ax, x, n_neurons, label):
     y = np.linspace(-1, 1, n_neurons)
 
