@@ -27,3 +27,52 @@
 -اموزش مدل با tarining loop <br/>
 -بصری سازی مدل <br/>
 -تست مدل
+
+
+
+# Book Price Prediction
+
+This project is part of my learning journey in **Neural Networks and Web Scraping**, developed while studying *Hands-On Machine Learning* and *Web Scraping with Python*.
+
+## Web Scraping
+
+The book data was collected using **Scrapy**.
+
+We first create the Scrapy project structure:
+
+```bash
+scrapy startproject book_scrapy
+
+For this project, I used Books to Scrape because of its simple and educational structure.
+
+To export the scraped data as a CSV file:
+
+scrapy crawl book -O books.csv
+
+Neural Network with PyTorch
+
+This is my first end-to-end project using PyTorch, where I applied and practiced the concepts I learned about neural networks.
+
+Project Steps
+
+Data cleaning and separating features (X) and target (y)
+
+Converting text data into numerical features using One-Hot Encoding and TF-IDF
+
+Combining the feature matrices using SciPy
+
+Creating a Pandas DataFrame
+
+Splitting the data into train, validation, and test sets
+
+Converting the data from NumPy to PyTorch tensors
+
+Creating TensorDataset and DataLoader
+
+Building the neural network using torch.nn
+
+Training the model using a training loop
+
+Visualizing the model architecture and training process
+
+Evaluating the model on the test data
