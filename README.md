@@ -1,10 +1,8 @@
-# Book Price prediction
-
-این پروژه صرفا برای یادگیری هر دو مبحثی که به تازگی یادگرفنه ام
+## Book Price prediction
+ین پروژه بخشی از مسیر یادگیری من در حوزه neural network و web scrapy هست که همزمان با مطالعه کتاب Hands-On Machine Learning و web scraping with python انجام شده.
 
 # web scrapy
 
-با کتاب web scraping with python اولین پروژه web scrapy را انجام دادم.
 با دستور زیر ساختار کلی scrapy را می سازیم
 $ scrapy startproject book_scrapy
 برای ساخت پروژه از سایت https://books.toscrape.com/ به دلیل ساختار ساده و اموزشی استفاده میکنیم.
