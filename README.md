@@ -42,18 +42,19 @@ We first create the Scrapy project structure:
 
 ```bash
 scrapy startproject book_scrapy
+```
 
 For this project, I used Books to Scrape because of its simple and educational structure.
 
 To export the scraped data as a CSV file:
-
+```bash
 scrapy crawl book -O books.csv
-
-Neural Network with PyTorch
+```
+## Neural Network with PyTorch
 
 This is my first end-to-end project using PyTorch, where I applied and practiced the concepts I learned about neural networks.
 
-Project Steps
+## Project Steps
 
 Data cleaning and separating features (X) and target (y)
 
