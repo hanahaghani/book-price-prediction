@@ -21,30 +21,41 @@ print(data.describe())
 x=data.drop(columns='price')
 y=data['price']
 
-#data one hot encoder & tf_idf
+# split the data FIRST: the encoders and the TF-IDF vocabulary below are
+# fitted on the training split only. Fitting them on the full dataset lets
+# test-set statistics (IDF weights, one-hot categories) leak into the
+# training features and inflates the reported metrics.
 
-category=x[['category']]
-encoder=OneHotEncoder(sparse_output=False,drop='first')
-category_encoded=encoder.fit_transform(category)
+x_train_full,x_test_raw,y_train_full,y_test=train_test_split(x,y,test_size=0.2,random_state=42)
+x_train_raw,x_valid_raw,y_train,y_valid=train_test_split(x_train_full,y_train_full,test_size=0.2,random_state=42)
 
-title=x['title']
+#data one hot encoder & tf_idf (fitted on the training split only)
+
+category_train=x_train_raw[['category']]
+encoder=OneHotEncoder(sparse_output=False,drop='first',handle_unknown='ignore')
+category_encoded_train=encoder.fit_transform(category_train)
+category_encoded_valid=encoder.transform(x_valid_raw[['category']])
+category_encoded_test=encoder.transform(x_test_raw[['category']])
+
+title_train=x_train_raw['title']
 vectorised=TfidfVectorizer()
-title_vectorised=vectorised.fit_transform(title)
+title_vectorised_train=vectorised.fit_transform(title_train)
+title_vectorised_valid=vectorised.transform(x_valid_raw['title'])
+title_vectorised_test=vectorised.transform(x_test_raw['title'])
 
-#combine tf_idf & one hot encoder to create the final x
+#combine tf_idf & one hot encoder to create the final x per split
 
-x=hstack([title_vectorised,category_encoded])
-print(x.shape)
+x_train=hstack([title_vectorised_train,category_encoded_train])
+x_valid=hstack([title_vectorised_valid,category_encoded_valid])
+x_test=hstack([title_vectorised_test,category_encoded_test])
+print(x_train.shape)
 
 #make pd dataframe
 
-x_df=pd.DataFrame(x.toarray())
-print(x_df.head())
-
-# split the data
-
-x_train_full,x_test,y_train_full,y_test=train_test_split(x_df,y,test_size=0.2,random_state=42)
-x_train,x_valid,y_train,y_valid=train_test_split(x_train_full,y_train_full,test_size=0.2,random_state=42)
+x_train=pd.DataFrame(x_train.toarray())
+x_valid=pd.DataFrame(x_valid.toarray())
+x_test=pd.DataFrame(x_test.toarray())
+print(x_train.head())
 
 #converd pd to numpy after to torch
 datasets=[
