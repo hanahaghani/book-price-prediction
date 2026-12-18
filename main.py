@@ -1,4 +1,5 @@
 #libraries
+import os
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -304,4 +305,5 @@ plt.show()
 
 #saveing the model
 
+os.makedirs("model", exist_ok=True)  # the directory is not part of the repo
 torch.save(model.state_dict(),"model/book-price-model.pth")

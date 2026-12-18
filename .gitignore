@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+*.pyc
+
+# generated outputs
+model/
+.scrapy/
